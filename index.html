@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitSystem Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0f172a;color:white;}
+header{background:#020617;padding:15px;text-align:center;font-size:20px;font-weight:600;}
+.container{padding:20px;}
+button{background:#22c55e;border:none;padding:12px;border-radius:10px;color:white;font-weight:600;cursor:pointer;margin-top:10px;}
+input, select{width:100%;padding:12px;border-radius:10px;border:none;margin-top:10px;}
+.card{background:#020617;padding:20px;border-radius:15px;margin-top:20px;}
+.hidden{display:none;}
+nav{position:fixed;bottom:0;width:100%;background:#020617;display:flex;justify-content:space-around;padding:10px;}
+nav button{background:none;color:white;}
+h2{margin-bottom:10px;}
+ul{margin-top:10px;}
+</style>
+</head>
+
+<body>
+
+<header>🏋️ FitSystem Pro</header>
+
+<div class="container">
+
+<div id="login">
+<h2>Entrar</h2>
+<input type="text" id="loginNome" placeholder="Seu nome">
+<button onclick="login()">Entrar</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<h2>Dashboard</h2>
+<div class="card">
+<p><strong>Nome:</strong> <span id="nomeAluno"></span></p>
+<p><strong>Objetivo:</strong> <span id="objetivoAluno"></span></p>
+</div>
+</div>
+
+<div id="cadastro" class="hidden">
+<h2>Cadastrar Aluno</h2>
+<input type="text" id="nome" placeholder="Nome">
+<input type="text" id="telefone" placeholder="Telefone">
+<input type="text" id="endereco" placeholder="Endereço">
+<select id="objetivo">
+<option>Emagrecimento</option>
+<option>Hipertrofia</option>
+<option>Condicionamento</option>
+</select>
+<button onclick="cadastrar()">Cadastrar</button>
+</div>
+
+<div id="treinos" class="hidden">
+<h2>Treinos</h2>
+
+<div class="card">
+<h3>Treino A - Peito</h3>
+<ul>
+<li>Supino reto - 4x10</li>
+<li>Supino inclinado - 4x10</li>
+<li>Crucifixo - 3x12</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Treino B - Costas</h3>
+<ul>
+<li>Puxada frente - 4x10</li>
+<li>Remada curvada - 4x10</li>
+<li>Remada baixa - 3x12</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Treino C - Pernas</h3>
+<ul>
+<li>Agachamento - 4x10</li>
+<li>Leg Press - 4x12</li>
+<li>Cadeira extensora - 3x15</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<nav>
+<button onclick="mostrar('dashboard')">🏠</button>
+<button onclick="mostrar('treinos')">🏋️</button>
+<button onclick="mostrar('cadastro')">➕</button>
+</nav>
+
+<script>
+let alunos = JSON.parse(localStorage.getItem("alunos")) || [];
+let usuarioAtual = null;
+
+function cadastrar() {
+const aluno = {
+nome: document.getElementById("nome").value,
+telefone: document.getElementById("telefone").value,
+endereco: document.getElementById("endereco").value,
+objetivo: document.getElementById("objetivo").value
+};
+alunos.push(aluno);
+localStorage.setItem("alunos", JSON.stringify(alunos));
+alert("Aluno cadastrado!");
+}
+
+function login() {
+const nome = document.getElementById("loginNome").value;
+const aluno = alunos.find(a => a.nome === nome);
+if (!aluno) {
+alert("Aluno não encontrado!");
+return;
+}
+usuarioAtual = aluno;
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("nomeAluno").innerText = aluno.nome;
+document.getElementById("objetivoAluno").innerText = aluno.objetivo;
+}
+
+function mostrar(secao) {
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("treinos").classList.add("hidden");
+document.getElementById("cadastro").classList.add("hidden");
+document.getElementById(secao).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
